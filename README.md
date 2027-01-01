@@ -38,7 +38,8 @@ Add a new country, region or city as a new folder using the same kind of ID.
 
 | File | Publisher | Dataset | Licence | Downloaded |
 | ---- | --------- | ------- | ------- | ---------- |
-| [`es/comunidad-de-madrid/madrid/50064-45-talleres-culturales-cursos.csv`](es/comunidad-de-madrid/madrid/50064-45-talleres-culturales-cursos.csv) | Ayuntamiento de Madrid | [Cursos y talleres en los centros culturales de los distritos](https://datos.madrid.es/dataset/50064-0-talleres-culturales-cursos) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Added 2026-11-16 (the file's own dates: data 14/11/2026, loaded 15/11/2026) |
+| [`es/comunidad-de-madrid/madrid/talleres-culturales-cursos.csv`](es/comunidad-de-madrid/madrid/talleres-culturales-cursos.csv) | Ayuntamiento de Madrid | [Cursos y talleres en los centros culturales de los distritos](https://datos.madrid.es/dataset/50064-0-talleres-culturales-cursos) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Nightly (`FECHA_DATOS_FIN` in the file) |
+| [`es/comunidad-de-madrid/madrid/agenda-cursos-talleres.json`](es/comunidad-de-madrid/madrid/agenda-cursos-talleres.json) | Ayuntamiento de Madrid | [Actividades culturales y de ocio municipal en los próximos 100 días](https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100) (**filtered**, see below) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Nightly (`downloaded_at` in the file) |
 | [`es/catalunya/barcelona/agenda-diaria-cursos-i-tallers.csv`](es/catalunya/barcelona/agenda-diaria-cursos-i-tallers.csv) | Ajuntament de Barcelona | [Agenda d'actes i activitats de la ciutat de Barcelona](https://opendata-ajuntament.barcelona.cat/data/dataset/agenda-diaria) (`opendatabcn_agenda-ampliada-csv.csv`, **filtered**, see below) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Nightly |
 | `es/catalunya/diputacio-de-barcelona/actesbiblioteques-vigents.json` | Diputació de Barcelona | [Biblioteques i bibliobusos: agenda d'activitats](https://dadesobertes.diba.cat/datasets/biblioteques-i-bibliobusos-agenda-dactivitats) (`actesbiblioteques_ca`, **filtered**, see below) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | Nightly (`downloaded_at` in the file) |
 
@@ -47,11 +48,15 @@ Add a new country, region or city as a new folder using the same kind of ID.
 - **What it is.** Courses and workshops in Madrid's district cultural centres: one row per
   course group, with centre, activity, group, audience, places and a start time and
   duration per weekday. Semicolon-separated CSV, UTF-8 with BOM, CRLF line endings.
-- **Why by hand.** Since 2026-11-13, `datos.madrid.es/robots.txt` disallows the portal's
-  API and resource downloads for automated clients, so UrbanLabs does not fetch it
-  itself. The file is downloaded by a person from the dataset page.
+- **Why a copy.** `datos.madrid.es` refuses or times out on cloud servers some of the time.
+  Its `robots.txt` disallows the API and downloads, but the portal's team confirmed by email
+  on 2026-11-17 that automated reuse should use them.
 - **Dates.** `FECHA_DATOS_INI` / `FECHA_DATOS_FIN` give the day the data describes and
   `FX_CARGA` the day the publisher loaded it.
+- **Workshops in the agenda.** `agenda-cursos-talleres.json` holds the events the city files
+  as `CursosTalleres` in its agenda for the next 100 days, one event per line, with only the
+  fields UrbanLabs reads (no descriptions or organisers). `last_modified` is the publisher's
+  date; `downloaded_at` is added.
 
 ### Barcelona
 
@@ -90,7 +95,8 @@ The data belongs to its publishers and keeps their licences; this repository doe
 relicense it. Anyone reusing it, including UrbanLabs, must credit the source:
 
 - **Madrid:** Ayuntamiento de Madrid – datos.madrid.es,
-  [Cursos y talleres en los centros culturales de los distritos](https://datos.madrid.es/dataset/50064-0-talleres-culturales-cursos),
+  [Cursos y talleres en los centros culturales de los distritos](https://datos.madrid.es/dataset/50064-0-talleres-culturales-cursos) and
+  [Actividades culturales y de ocio municipal en los próximos 100 días](https://datos.madrid.es/dataset/206974-0-agenda-eventos-culturales-100),
   licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - **Barcelona:** Ajuntament de Barcelona – Open Data BCN,
   [Agenda d'actes i activitats de la ciutat de Barcelona](https://opendata-ajuntament.barcelona.cat/data/dataset/agenda-diaria),
